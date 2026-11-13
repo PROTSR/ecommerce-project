@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState, useMemo } from 'react'
-import { Api, getUser } from './Api'
+import { Api, getAdmin, getUser, ProductAnalytics, stockAnalytics } from './Api'
 import { useNavigate } from 'react-router-dom';
 
 export const ThemData = createContext()
@@ -11,11 +11,11 @@ const COLORS = ['Black', 'Blue', 'Maroo', 'Olive', 'Brown', 'Beige', 'Navy', 'Gr
 const Theme = (props) => {
   const [categories, setCategories] = useState([...DEFAULT_CATEGORIES])
   const [cartProduct, setCartProduct] = useState()
-  // const [Colors, setColors] = useState(...COLORS)
-  // const [Sizes, setSizes] = useState(...SIZES)
   const [productData, setProductData] = useState([])
   const [userDetail, setUserDetail] = useState(null)
-  const [loading,setLoading]=useState(true)
+  const [pruductStats, setProductStats] = useState(null)
+  const [adminDetail, setAdminDetail] = useState(null)
+  const [loading, setLoading] = useState(true)
   const [cartItems, setCartItems] = useState(() => {
     try {
       const savedCart = localStorage.getItem('cart')
@@ -27,10 +27,23 @@ const Theme = (props) => {
     }
   });
 
+  console.log(adminDetail)
+  console.log(pruductStats)
 
-
-
-
+  useEffect(()=>{
+   async function  getStats (){
+    try {
+      const response = await ProductAnalytics()
+      if(response.status === 200){
+        setProductStats(response.data?.data)
+      }
+    } catch (error) {
+      setProductStats(null)
+      console.log(error)
+    }
+   }
+   getStats()
+  },[])
 
   useEffect(() => {
     const getProducts = async () => {
@@ -51,7 +64,7 @@ const Theme = (props) => {
     localStorage.setItem('cart', JSON.stringify(cartItems))
   }, [cartItems])
 
- 
+
 
 
 
@@ -67,8 +80,11 @@ const Theme = (props) => {
     setCartProduct,
     cartItems,
     setCartItems,
-    loading
-  }), [productData, userDetail,  cartItems]);
+    loading,
+    adminDetail,
+    setAdminDetail,
+    setLoading
+  }), [productData, userDetail, cartItems]);
 
   return (
     <ThemData.Provider value={contextValue} >

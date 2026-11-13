@@ -73,7 +73,7 @@ export default function Login() {
           const userData = await getUser()
 
           if(!userData.data?.isAuthenticated){
-            setApiError('can not get fetch user details')
+            setApiError('can not fetch user details')
           }
           setUserDetail(userData.data?.data)
 

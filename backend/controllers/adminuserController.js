@@ -66,7 +66,7 @@ const AdminLogin = async (req, res) => {
             })
         }
 
-        const AccessToken = await JWT.sign(
+        const AccessToken =  JWT.sign(
             {
                 adminId: user._id,
                 adminEmail: user.email,
@@ -81,7 +81,7 @@ const AdminLogin = async (req, res) => {
         res.cookie('adminToken', AccessToken)
 
        return res.status(201).json({
-            mesage: "user logged in.."
+            message: "user logged in.."
         })
     } catch (e) {
         return res.status(500).json({
@@ -196,17 +196,18 @@ const ChangePassword = async (req, res) => {
 }
 
 const AdminData = async (req,res)=>{
-    const {email}=req.body
-    const user = await AdminUser.findOne({email})
+    const {adminEmail}=req.adminInfo
+    const admin = await AdminUser.findOne({email:adminEmail}).select('-password')
 
-    if(!user){
+    if(!admin){
         return res.status(404).json({
-            message:"user not found"
+            message:"admin not found"
         })
     }
 
     return res.status(200).json({
-        data:user
+        isAuthenticated:true,
+        data:admin
     })
 }
 

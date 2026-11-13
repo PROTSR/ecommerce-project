@@ -1,19 +1,38 @@
-import React, { useContext } from 'react';
-import { Navigate, Outlet, useNavigate } from 'react-router-dom';
+import React, { useContext, useEffect, useState } from 'react';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ThemData } from '../../contex/Theme';
+import { getAdmin } from '../../contex/Api';
 
 const ProtectedAdminRoute = () => {
-    const navigate = useNavigate()
-    const {adminToken}= useContext(ThemData)
-    // const AdminToken = localStorage.getItem('adminToken');
 
-    // Allow access only if logged in AND role is admin
-    if (adminToken) {
-        return <Outlet />;
+  const { adminDetail, loading, setAdminDetail, setLoading } = useContext(ThemData)
+  useEffect(() => {
+    async function checkAuth() {
+      try {
+        const adminData = await getAdmin()
+        if (adminData.isAuthenticated) {
+          setAdminDetail(adminData.data)
+        }
+      } catch (error) {
+        setAdminDetail(null)
+        console.log(error)
+      } finally {
+        setLoading(false)
+      }
     }
+    checkAuth()
+  }, [adminDetail])
+  if (loading) {
+    return <div className="flex justify-center items-center h-screen">Loading...</div>;
+  }
+  console.log(adminDetail)
+  if (!adminDetail) {
+    return <Navigate to="/admin_login" replace />;
+  }
+  return <Outlet />;
 
-    // Redirect non-admins or unauthenticated users to admin login
-    return navigate('/');
+
+
 };
 
 export default ProtectedAdminRoute;

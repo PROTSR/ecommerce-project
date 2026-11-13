@@ -8,20 +8,7 @@ export const Api = axios.create({
   }
 })
 
-// Api.interceptors.request.use(
-//   (config) => {
-//     const token = localStorage.getItem('adminToken') ||
-//       sessionStorage.getItem('adminToken') ||
-//       localStorage.getItem('usertoken') ||
-//       sessionStorage.getItem('usertoken')
-//     if (token) {
-//       config.headers.Authorization = `Bearer ${token}`
-//     }
-//     return config
-//   },
-//   (error) => Promise.reject(error)
 
-// )
 
 export const getUser = async () => {
   try {
@@ -35,7 +22,7 @@ export const getUser = async () => {
 
 }
 
-export const UserLogout=async ()=>{
+export const UserLogout = async () => {
   try {
     const res = await Api.post('api/auth/logout')
     return res
@@ -125,7 +112,7 @@ export const AdminLoginMethod = async (data) => {
   }
 }
 
-export const AdminLogout=async ()=>{
+export const AdminLogout = async () => {
   try {
     const res = await Api.post('api/admin_auth/admin-logout')
     return res
@@ -161,6 +148,15 @@ export const AdminresetPassword = async (data) => {
   } catch (e) {
     console.error('Errot changing password', e)
     throw e
+  }
+}
+
+export const getAdmin = async () => {
+  try {
+    const res = await Api.get("/api/admin_auth/admin-profile")
+    return res.data
+  } catch (error) {
+    throw error
   }
 }
 
@@ -208,4 +204,32 @@ export const AddOrder = async (order) => {
     throw error
   }
 
+}
+
+export const ProductAnalytics = async () => {
+  try {
+    const res = await Api.get("/api/products/analytics")
+    return res
+  } catch (error) {
+    throw error
+  }
+
+}
+
+export const stockAnalytics = async(search,sort,page)=>{
+  try {
+    const res = await Api.get("/api/products/stock-analytics",{params:{search,sort,page}})
+    return res
+  } catch (error) {
+    throw error
+  }
+}
+
+export const reStock= async(payload,id)=>{
+  try {
+    const res = Api.patch(`/api/products/restock/${id}`,payload)
+    return res
+  } catch (error) {
+    throw error
+  }
 }

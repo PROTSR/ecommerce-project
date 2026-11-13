@@ -10,14 +10,14 @@ const AdminMiddleware = async (req,res,next)=>{
         //     return res.status(401).json({message:'Unauthorized'})
         // }
         // const token = authheader.split(' ')[1]
-        const token = req.cookies.token
+        const token = req.cookies.adminToken
         
         const decode = jwt.verify(token,process.env.ADMIN_JWT_SECRET_KEY)
         const isAdmin= decode.employee_code
         if(!isAdmin){
             return res.status(403).json({message:"Forbidden: Admin access required"})
         }
-        req.userInfo = decode
+        req.adminInfo = decode
 
        return next()
 

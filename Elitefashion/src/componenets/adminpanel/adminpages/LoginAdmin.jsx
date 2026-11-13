@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
-import { AdminLoginMethod } from '../../../contex/Api';
+import React, { useContext, useState } from 'react';
+import { AdminLoginMethod, getAdmin } from '../../../contex/Api';
 import { useNavigate } from 'react-router-dom';
+import { ThemData } from '../../../contex/Theme';
 
 export default function LoginAdmin() {
   const navigate = useNavigate()
+  const { setAdminDetail ,setLoading} = useContext(ThemData)
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -35,33 +37,12 @@ export default function LoginAdmin() {
 
     try {
       const response = await AdminLoginMethod(formData);
-      
-      console.log('Login Response:', response);
 
-      const responseData = response?.data;
-
-      // 1. Check response status on `response` (not responseData) or success flag
-      if (responseData?.success || response?.status === 201) {
-        
-        // 2. FIX: Access AccessToken directly on responseData
-        const token = responseData?.AccessToken || responseData?.data?.AccessToken;
-
-        console.log('Extracted Token:', token);
-
-        if (token) {
-          // 3. Save to localStorage
-          localStorage.setItem('adminToken', token);
-          console.log('Token successfully saved:', localStorage.getItem('adminToken'));
-          
-          // 4. Navigate only after token is verified
-          navigate('/admin/dashboard');
-        } else {
-          // Throw error if token key is missing so catch block displays it
-          throw new Error('Token was not found in response body.');
-        }
-      } else {
-        setError(responseData?.message || 'Authentication failed.');
+      if (response?.status !== 201 || response?.status !== 200) {
+        setError('Authentication failed.');
       }
+      navigate('/admin/dashboard');
+
     } catch (err) {
       console.error('Login error details:', err);
 
@@ -79,7 +60,7 @@ export default function LoginAdmin() {
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-slate-800 rounded-xl shadow-2xl border border-slate-700 overflow-hidden">
-        
+
         {/* Header */}
         <div className="px-8 pt-8 pb-6 text-center border-b border-slate-700/60">
           <div className="mx-auto w-12 h-12 bg-indigo-600/20 text-indigo-400 rounded-full flex items-center justify-center mb-3">
@@ -93,7 +74,7 @@ export default function LoginAdmin() {
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-8 space-y-5">
-          
+
           {/* Error Message Alert */}
           {error && (
             <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm flex items-center gap-2">
@@ -181,9 +162,9 @@ export default function LoginAdmin() {
               />
               <span className="text-slate-400">Remember me</span>
             </label>
-            <span 
-            onClick={()=>navigate('/admin_forgot_password')}
-             className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
+            <span
+              onClick={() => navigate('/admin_forgot_password')}
+              className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
               Forgot password?
             </span>
           </div>

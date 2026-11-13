@@ -1,10 +1,11 @@
 import { Plus, Search, ChevronRight } from 'lucide-react'
-import React, { useRef, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, } from 'recharts'
 import Dashcard from './admcomponents/Dashcard'
 import Inventorycard from './admcomponents/Inventorycard'
 import Form from './admcomponents/Form'
 import { useNavigate } from 'react-router-dom'
+import { ThemData } from '../../../contex/Theme'
 
 // 6-Month Mock Sales Data
 const salesData = [
@@ -17,22 +18,22 @@ const salesData = [
 ]
 
 const Dashboard = () => {
+    const {setLoading}=useContext(ThemData)
     const inputRef = useRef(null)
-      const navigate = useNavigate();
-    
+    const navigate = useNavigate();
 
     function handleOnclick() {
         inputRef.current?.focus()
     }
 
-    
+
 
     return (
         <section className="h-full bg-gray-200 col-span-10 flex flex-col">
             {/* Header Bar */}
             <div className="bg-gray-50 flex px-8 h-16 items-center justify-between border-b border-gray-200">
                 <div className="flex w-96 bg-gray-200 h-9 rounded-xl items-center pl-4 cursor-pointer">
-                    <Search size={18} onClick={()=>navigate('/admin/productcrud/addproduct')} className="text-gray-500" />
+                    <Search size={18} onClick={() => navigate('/admin/productcrud/addproduct')} className="text-gray-500" />
                     <input
                         ref={inputRef}
                         type="search"
@@ -41,13 +42,13 @@ const Dashboard = () => {
                     />
                 </div>
                 <button
-                    onClick={()=>navigate('/admin/productcrud/addproduct') }
+                    onClick={() => navigate('/admin/productcrud/addproduct')}
                     className="flex bg-black px-4 py-2 justify-center text-sm text-gray-100 h-9 items-center gap-2 font-bold rounded-xl hover:bg-gray-800 transition-colors">
                     <Plus strokeWidth={3} size={14} />
                     <span>Add Product</span>
                 </button>
             </div>
-           
+
 
 
 
