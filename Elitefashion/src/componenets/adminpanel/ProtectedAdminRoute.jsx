@@ -21,7 +21,7 @@ const ProtectedAdminRoute = () => {
       }
     }
     checkAuth()
-  }, [adminDetail])
+  }, [])
   if (loading) {
     return <div className="flex justify-center items-center h-screen">Loading...</div>;
   }

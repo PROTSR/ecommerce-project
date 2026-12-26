@@ -4,7 +4,7 @@ const OrderSchema = new mongoose.Schema({
     customerId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
-        reuired: true
+        required: true
     },
     orderItems: [
         {
@@ -28,11 +28,6 @@ const OrderSchema = new mongoose.Schema({
                 type: Number,
                 required: true
             }
-            // product:{
-            //     type:mongoose.Schema.Types.ObjectId,
-            //     required:true,
-            //     ref:'products'
-            // }
         }
     ],
     shippingAddress: {
@@ -61,7 +56,7 @@ const OrderSchema = new mongoose.Schema({
         cardNumber: { type: Number },
         cvc: { type: Number },
         cardDate: { type: Number }
-        
+
     },
     paymentResult: {
         type: String,

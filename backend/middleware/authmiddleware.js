@@ -5,11 +5,6 @@ const jwt = require('jsonwebtoken')
 
 const authMiddleware = async (req, res, next) => {
     try {
-        // const authheader = req.headers.authorization
-        // if (!authheader || !authheader.startsWith('Bearer ')) {
-        //     return res.status(401).json({ message: 'Unauthorized' })
-        // }
-        // const token = authheader.split(' ')[1]
         const token = req.cookies.token
 
         if (!token) {

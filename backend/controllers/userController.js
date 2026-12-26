@@ -95,7 +95,7 @@ const UserLogin = async (req, res) => {
             },
             process.env.JWT_SECRET_KEY,
             {
-                expiresIn: '1h'
+                expiresIn: '7d'
             }
         )
         res.cookie('token', AccessToken)
@@ -226,7 +226,7 @@ const UserData = async (req, res) => {
         }
 
         return res.status(200).json({
-            isAuthenticated:true,
+            isAuthenticated: true,
             data: user
         })
     } catch (error) {

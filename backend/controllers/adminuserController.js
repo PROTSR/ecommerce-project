@@ -30,7 +30,7 @@ const AdminRegister = async (req, res) => {
         })
 
         if (newUser) {
-           return res.status(201).json({
+            return res.status(201).json({
                 success: true,
                 message: "user created",
                 data: newUser
@@ -66,7 +66,7 @@ const AdminLogin = async (req, res) => {
             })
         }
 
-        const AccessToken =  JWT.sign(
+        const AccessToken = JWT.sign(
             {
                 adminId: user._id,
                 adminEmail: user.email,
@@ -80,7 +80,7 @@ const AdminLogin = async (req, res) => {
 
         res.cookie('adminToken', AccessToken)
 
-       return res.status(201).json({
+        return res.status(201).json({
             message: "user logged in.."
         })
     } catch (e) {
@@ -94,23 +94,23 @@ const AdminLogin = async (req, res) => {
 
 }
 
-const AdminLogout = async (req,res)=>{
+const AdminLogout = async (req, res) => {
     try {
         res.clearCookie('adminToken')
 
-        return res.status(200).json({message:"Successfully logout..."})
+        return res.status(200).json({ message: "Successfully logout..." })
     } catch (error) {
-        res.status(500).json({message:`something wrong.. ${error}`})
+        res.status(500).json({ message: `something wrong.. ${error}` })
     }
 }
 
 const AdminResetPasswordMail = async (req, res) => {
     try {
         const { email } = req.body
-        const User = await AdminUser.findOne({  email })
+        const User = await AdminUser.findOne({ email: email })
 
         if (!User) {
-           return res.status(404).json({
+            return res.status(404).json({
                 message: "user not found, try another email"
             })
         }
@@ -132,7 +132,7 @@ const AdminResetPasswordMail = async (req, res) => {
 
         await User.save()
 
-        return res.status(200).json({message:"otP sent successfully"})
+        return res.status(200).json({ message: "otP sent successfully" })
     } catch (e) {
         console.log(e)
         return res.status(500).json({ message: "something went wrong" })
@@ -158,9 +158,9 @@ const verifyOtp = async (req, res) => {
 
         return res.status(200).json({ message: "otp verified successfully" })
 
-        
+
     } catch (e) {
-       return res.status(500).json({ mesage: "something went wrong" })
+        return res.status(500).json({ mesage: "something went wrong" })
     }
 
 
@@ -188,28 +188,52 @@ const ChangePassword = async (req, res) => {
         User.expiryotp = null
 
         await User.save()
-       return res.status(200).json({ message: "password changed successfully" })
+        return res.status(200).json({ message: "password changed successfully" })
     } catch (error) {
-       return res.status(500).json({ mesage: "something went wrong" })
+        return res.status(500).json({ mesage: "something went wrong" })
     }
 
 }
 
-const AdminData = async (req,res)=>{
-    const {adminEmail}=req.adminInfo
-    const admin = await AdminUser.findOne({email:adminEmail}).select('-password')
+const AdminData = async (req, res) => {
+    const { adminEmail } = req.adminInfo
+    const admin = await AdminUser.findOne({ email: adminEmail }).select('-password')
 
-    if(!admin){
+    if (!admin) {
         return res.status(404).json({
-            message:"admin not found"
+            message: "admin not found"
         })
     }
 
     return res.status(200).json({
-        isAuthenticated:true,
-        data:admin
+        isAuthenticated: true,
+        data: admin
     })
 }
 
+const updateProfile = async (req, res) => {
+    try {
+        const { adminId } = req.adminInfo
+        const update = req.body
 
-module.exports = { AdminRegister, AdminLogin,AdminResetPasswordMail,verifyOtp,ChangePassword,AdminData,AdminLogout }
+        if (!update) {
+            res.status(400).json({ message: "invalid data provided" })
+        }
+
+
+        const data = await AdminUser.findByIdAndDelete(adminId, { $set: update }, { new: true }).select('-password -resetotp -expiryotp -employee_code')
+
+        if (!data) {
+            res.status(404).json({ message: "admin not found" })
+        }
+
+        res.status(200).json({ message: 'updated successfully' })
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ message: 'something went wrong' })
+
+    }
+}
+
+
+module.exports = { updateProfile, AdminRegister, AdminLogin, AdminResetPasswordMail, verifyOtp, ChangePassword, AdminData, AdminLogout }

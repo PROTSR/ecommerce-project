@@ -22,6 +22,7 @@ import Form from './componenets/adminpanel/adminpages/admcomponents/Form'
 import AdminSignup from './componenets/adminpanel/adminpages/AdminSignup'
 import { ThemData } from './contex/Theme'
 import SignUp from './componenets/SignUp'
+import AdminProfile from './componenets/adminpanel/adminpages/AdminProfile'
 import Login from './componenets/Login'
 import Forgot_Password from './componenets/Forgotpassword'
 import ForgotPassword from './componenets/adminpanel/ForgotPassword'
@@ -35,14 +36,13 @@ import Products from './componenets/smallcomp/Products'
 
 function App() {
   const location = useLocation()
-  //  UseAuth()
 
   const isAdminRoute = location.pathname.startsWith('/admin')
 
   return (
 
     <main className='  h-screen overflow-auto scrollbar-none   '>
-      
+
       {
         !isAdminRoute && <Nav />
       }
@@ -57,7 +57,7 @@ function App() {
         <Route path='/profile' element={<Profile />} />
         <Route path='/admin_login' element={<LoginAdmin />} />
         <Route path='/admin_forgot_password' element={<ForgotPassword />} />
-        <Route path='/forgot-password' element={<Forgot_Password/>} />
+        <Route path='/forgot-password' element={<Forgot_Password />} />
         <Route path='/signup' element={<SignUp />} />
         <Route path='/login' element={<Login />} />
 
@@ -69,6 +69,7 @@ function App() {
             <Route path='productcrud/AddProduct' element={<Form />} />
             <Route path='productcrud/UpdateProduct/:id' element={<UpdateProd />} />
             <Route path='categories' element={<Categories />} />
+            <Route path="profile" element={<AdminProfile />} />
             <Route path='stocks' element={<Stockes />} />
             <Route path='orders' element={<Orders />} />
             <Route path='customers' element={<Customers />} />
@@ -78,7 +79,7 @@ function App() {
 
       </Routes>
 
-        
+
 
     </main>
 

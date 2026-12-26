@@ -206,6 +206,16 @@ export const AddOrder = async (order) => {
 
 }
 
+export const getOrders = async (page, sort) => {
+  try {
+    const res = await Api.get('/api/products/orders', { params: { page, sort } })
+    return res
+  } catch (error) {
+    console.error('failed to fetch orders', error)
+    throw error
+  }
+}
+
 export const ProductAnalytics = async () => {
   try {
     const res = await Api.get("/api/products/analytics")
@@ -216,18 +226,27 @@ export const ProductAnalytics = async () => {
 
 }
 
-export const stockAnalytics = async(search,sort,page)=>{
+export const stockAnalytics = async (search, sort, page, status) => {
   try {
-    const res = await Api.get("/api/products/stock-analytics",{params:{search,sort,page}})
+    const res = await Api.query("/api/products/stock-analytics", { search, sort, page, status })
     return res
   } catch (error) {
     throw error
   }
 }
 
-export const reStock= async(payload,id)=>{
+export const reStock = async (payload, id) => {
   try {
-    const res = Api.patch(`/api/products/restock/${id}`,payload)
+    const res = Api.patch(`/api/products/restock/${id}`, payload)
+    return res
+  } catch (error) {
+    throw error
+  }
+}
+
+export const similarProducts = async (category, lastId) => {
+  try {
+    const res = Api.get(`/api/products/similar-products`, { params: { category, lastId } })
     return res
   } catch (error) {
     throw error

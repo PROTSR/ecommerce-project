@@ -1,4 +1,4 @@
-import React, { useContext, useState ,useEffect} from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { getUser, LoginMethod } from '../contex/Api';
@@ -6,7 +6,7 @@ import { ThemData } from '../contex/Theme';
 
 export default function Login() {
   const navigate = useNavigate();
-  const { userDetail,setUserDetail } = useContext(ThemData)
+  const { userDetail, setUserDetail } = useContext(ThemData)
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -51,7 +51,7 @@ export default function Login() {
     return newErrors;
   };
 
- 
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -72,13 +72,13 @@ export default function Login() {
         try {
           const userData = await getUser()
 
-          if(!userData.data?.isAuthenticated){
+          if (!userData.data?.isAuthenticated) {
             setApiError('can not fetch user details')
           }
           setUserDetail(userData.data?.data)
 
         } catch (error) {
-          throw error
+          setApiError("failed login...")
         }
       }
       console.log(response.data)
@@ -96,7 +96,7 @@ export default function Login() {
     }
   };
 
-  
+
 
   return (
     <div className="flex h-[91.75%] items-center justify-center bg-slate-100 p-4">
@@ -129,8 +129,8 @@ export default function Login() {
               onChange={handleChange}
               placeholder="you@example.com"
               className={`w-full rounded-lg border px-3.5 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-colors ${errors.email
-                  ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                  : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200'
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200'
                 }`}
             />
             {errors.email && (
@@ -155,8 +155,8 @@ export default function Login() {
                 onChange={handleChange}
                 placeholder="••••••••"
                 className={`w-full rounded-lg border pl-3.5 pr-11 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 transition-colors ${errors.password
-                    ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-                    : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200'
+                  ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
+                  : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200'
                   }`}
               />
               <button
