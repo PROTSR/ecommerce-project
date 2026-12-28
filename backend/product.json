@@ -1,0 +1,852 @@
+[
+    {
+        "name": "Crisp White Formal Dress Shirt",
+        "images": [
+            "https://images.unsplash.com/photo-1621452773781-0f992fd1f5cb?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Shirts",
+            "Formal"
+        ],
+        "description": "Structured cotton dress shirt with a sharp spread collar, smooth poplin weave, and wrinkle-resistant finish tailored for all-day formal wear.",
+        "size": [
+            {
+                "size": "S",
+                "price": 1399,
+                "color": [
+                    {
+                        "sku": "WFS-WHT-S-006",
+                        "color": [
+                            "White"
+                        ],
+                        "stock": 14
+                    }
+                ]
+            },
+            {
+                "size": "M",
+                "price": 1399,
+                "color": [
+                    {
+                        "sku": "WFS-WHT-M-006",
+                        "color": [
+                            "White"
+                        ],
+                        "stock": 20
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1449,
+                "color": [
+                    {
+                        "sku": "WFS-BLU-L-006",
+                        "color": [
+                            "Blue"
+                        ],
+                        "stock": 9
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Navy Slim Formal Shirt",
+        "images": [
+            "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Shirts",
+            "Formal"
+        ],
+        "description": "Rich navy slim-fit shirt woven from breathable long-staple cotton with tonal buttons and clean cuffs for polished weekday and evening styling.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1349,
+                "color": [
+                    {
+                        "sku": "NFD-NVY-M-007",
+                        "color": [
+                            "Navy"
+                        ],
+                        "stock": 11
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1349,
+                "color": [
+                    {
+                        "sku": "NFD-NVY-L-007",
+                        "color": [
+                            "Navy"
+                        ],
+                        "stock": 3
+                    }
+                ]
+            },
+            {
+                "size": "XL",
+                "price": 1399,
+                "color": [
+                    {
+                        "sku": "NFD-BLK-XL-007",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 8
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Charcoal Soft-Touch T-Shirt",
+        "images": [
+            "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Tshirts",
+            "Casuals"
+        ],
+        "description": "Ultra-soft everyday jersey t-shirt featuring a clean athletic drape, breathable combed cotton fabric, and double-stitched hem built for daily wear.",
+        "size": [
+            {
+                "size": "M",
+                "price": 549,
+                "color": [
+                    {
+                        "sku": "CFT-GRY-M-008",
+                        "color": [
+                            "Grey"
+                        ],
+                        "stock": 22
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 549,
+                "color": [
+                    {
+                        "sku": "CFT-BLK-L-008",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 17
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Oversized Drop-Shoulder Tee",
+        "images": [
+            "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Tshirts",
+            "Casuals"
+        ],
+        "description": "Heavyweight boxy t-shirt crafted from dense cotton with dropped shoulders and a thick ribbed crew collar for a clean modern streetwear silhouette.",
+        "size": [
+            {
+                "size": "S",
+                "price": 799,
+                "color": [
+                    {
+                        "sku": "OVT-WHT-S-009",
+                        "color": [
+                            "White"
+                        ],
+                        "stock": 15
+                    }
+                ]
+            },
+            {
+                "size": "M",
+                "price": 799,
+                "color": [
+                    {
+                        "sku": "OVT-BGE-M-009",
+                        "color": [
+                            "Beige"
+                        ],
+                        "stock": 4
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 849,
+                "color": [
+                    {
+                        "sku": "OVT-BLK-L-009",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 19
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Classic Pique Polo T-Shirt",
+        "images": [
+            "https://images.unsplash.com/photo-1625910513411-8c02a563f663?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Tshirts",
+            "Casuals"
+        ],
+        "description": "Textured cotton pique polo finished with a two-button placket, structured knit collar, and comfortable regular fit suited for smart-casual weekends.",
+        "size": [
+            {
+                "size": "M",
+                "price": 899,
+                "color": [
+                    {
+                        "sku": "HPL-NVY-M-010",
+                        "color": [
+                            "Navy"
+                        ],
+                        "stock": 13
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 949,
+                "color": [
+                    {
+                        "sku": "HPL-GRN-L-010",
+                        "color": [
+                            "Green"
+                        ],
+                        "stock": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Essential Crewneck Pocket Tee",
+        "images": [
+            "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Tshirts",
+            "Casuals"
+        ],
+        "description": "Minimalist chest-pocket t-shirt made from pre-shrunk organic cotton offering soft handfeel, clean proportions, and easy layering under jackets.",
+        "size": [
+            {
+                "size": "S",
+                "price": 649,
+                "color": [
+                    {
+                        "sku": "BGT-BLK-S-011",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 10
+                    }
+                ]
+            },
+            {
+                "size": "M",
+                "price": 649,
+                "color": [
+                    {
+                        "sku": "BGT-BRN-M-011",
+                        "color": [
+                            "Brown"
+                        ],
+                        "stock": 6
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Washed Blue Straight Jeans",
+        "images": [
+            "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Jeans",
+            "Casuals"
+        ],
+        "description": "Timeless straight-leg denim in a natural mid-blue wash featuring classic five-pocket construction, sturdy hardware, and subtle vintage whiskering.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1799,
+                "color": [
+                    {
+                        "sku": "SLJ-BLU-M-012",
+                        "color": [
+                            "Blue"
+                        ],
+                        "stock": 12
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1799,
+                "color": [
+                    {
+                        "sku": "SLJ-GRY-L-012",
+                        "color": [
+                            "Grey"
+                        ],
+                        "stock": 8
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Jet Black Tapered Denim",
+        "images": [
+            "https://images.unsplash.com/photo-1604176354104-d2bb1680d75f?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Jeans",
+            "Casuals"
+        ],
+        "description": "Deep black tapered jeans woven with comfortable slight stretch for unrestricted movement and a sleek finish that transitions from day to night.",
+        "size": [
+            {
+                "size": "L",
+                "price": 1999,
+                "color": [
+                    {
+                        "sku": "RLJ-BLK-L-013",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 15
+                    }
+                ]
+            },
+            {
+                "size": "XL",
+                "price": 2049,
+                "color": [
+                    {
+                        "sku": "RLJ-BLU-XL-013",
+                        "color": [
+                            "Blue"
+                        ],
+                        "stock": 5
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Light Wash Relaxed Jeans",
+        "images": [
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Jeans",
+            "Casuals"
+        ],
+        "description": "Easygoing relaxed-fit jeans in a sun-faded blue wash with breathable cotton denim construction and roomy leg profile for effortless weekend wear.",
+        "size": [
+            {
+                "size": "S",
+                "price": 1749,
+                "color": [
+                    {
+                        "sku": "STJ-BLU-S-014",
+                        "color": [
+                            "Blue"
+                        ],
+                        "stock": 9
+                    }
+                ]
+            },
+            {
+                "size": "M",
+                "price": 1749,
+                "color": [
+                    {
+                        "sku": "STJ-BLK-M-014",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Charcoal Pleated Formal Trousers",
+        "images": [
+            "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Trousers",
+            "Formal"
+        ],
+        "description": "Refined pleated trousers tailored from smooth suiting fabric with pressed front creases, clean belt loops, and a flattering straight drape.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1899,
+                "color": [
+                    {
+                        "sku": "PLT-GRY-M-015",
+                        "color": [
+                            "Grey"
+                        ],
+                        "stock": 14
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1899,
+                "color": [
+                    {
+                        "sku": "PLT-NVY-L-015",
+                        "color": [
+                            "Navy"
+                        ],
+                        "stock": 10
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Jet Black Slim Suit Trousers",
+        "images": [
+            "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Trousers",
+            "Formal"
+        ],
+        "description": "Sharp black formal trousers crafted with crisp tailored stitching, concealed hook closure, and lightweight breathable lining for business settings.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1999,
+                "color": [
+                    {
+                        "sku": "FPT-BLK-M-016",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 12
+                    }
+                ]
+            },
+            {
+                "size": "XL",
+                "price": 2099,
+                "color": [
+                    {
+                        "sku": "FPT-BRN-XL-016",
+                        "color": [
+                            "Brown"
+                        ],
+                        "stock": 2
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Olive Utility Cargo Trousers",
+        "images": [
+            "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Trousers",
+            "Casuals"
+        ],
+        "description": "Durable cotton-twill cargo pants equipped with roomy flap pockets, articulated knees, and a comfortable relaxed cut built for everyday utility.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1699,
+                "color": [
+                    {
+                        "sku": "CRG-OLV-M-017",
+                        "color": [
+                            "Olive"
+                        ],
+                        "stock": 16
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1699,
+                "color": [
+                    {
+                        "sku": "CRG-BGE-L-017",
+                        "color": [
+                            "Beige"
+                        ],
+                        "stock": 11
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Breezy Linen Blend Shirt",
+        "images": [
+            "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1621452773781-0f992fd1f5cb?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Shirts",
+            "Casuals"
+        ],
+        "description": "Lightweight linen-cotton button-down shirt crafted for warm weather with relaxed drape, subtle slub texture, and effortless breathable comfort.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1499,
+                "color": [
+                    {
+                        "sku": "LNS-BGE-M-018",
+                        "color": [
+                            "Beige"
+                        ],
+                        "stock": 18
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1499,
+                "color": [
+                    {
+                        "sku": "LNS-WHT-L-018",
+                        "color": [
+                            "White"
+                        ],
+                        "stock": 7
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Indigo Washed Denim Shirt",
+        "images": [
+            "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Shirts",
+            "Casuals"
+        ],
+        "description": "Softened indigo denim shirt featuring snap front closures, twin chest pockets, and sturdy topstitching made to wear solo or layered open.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1599,
+                "color": [
+                    {
+                        "sku": "DMS-BLU-M-019",
+                        "color": [
+                            "Blue"
+                        ],
+                        "stock": 13
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1649,
+                "color": [
+                    {
+                        "sku": "DMS-BLK-L-019",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Checkered Flannel Everyday Shirt",
+        "images": [
+            "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Shirts",
+            "Casuals"
+        ],
+        "description": "Brushed cotton flannel shirt with a soft cozy finish, classic button cuffs, and versatile relaxed fit ideal for cool evenings and travel days.",
+        "size": [
+            {
+                "size": "S",
+                "price": 1249,
+                "color": [
+                    {
+                        "sku": "PKS-GRN-S-020",
+                        "color": [
+                            "Green"
+                        ],
+                        "stock": 10
+                    }
+                ]
+            },
+            {
+                "size": "M",
+                "price": 1249,
+                "color": [
+                    {
+                        "sku": "PKS-WHT-M-020",
+                        "color": [
+                            "White"
+                        ],
+                        "stock": 14
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Heavyweight Fleece Pullover Hoodie",
+        "images": [
+            "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Tshirts",
+            "Casuals"
+        ],
+        "description": "Warm brushed-fleece hoodie featuring a double-lined drawstring hood, spacious kangaroo pocket, and snug ribbed cuffs for crisp everyday layering.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1799,
+                "color": [
+                    {
+                        "sku": "HDY-GRY-M-021",
+                        "color": [
+                            "Grey"
+                        ],
+                        "stock": 21
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 1799,
+                "color": [
+                    {
+                        "sku": "HDY-BLK-L-021",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 15
+                    }
+                ]
+            },
+            {
+                "size": "XL",
+                "price": 1849,
+                "color": [
+                    {
+                        "sku": "HDY-OLV-XL-021",
+                        "color": [
+                            "Olive"
+                        ],
+                        "stock": 3
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Textured Knit Crewneck Sweater",
+        "images": [
+            "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Casuals",
+            "Formal"
+        ],
+        "description": "Soft midweight knit sweater designed with clean ribbed trim and breathable cotton-blend yarn that layers neatly over collared shirts or tees.",
+        "size": [
+            {
+                "size": "M",
+                "price": 1999,
+                "color": [
+                    {
+                        "sku": "SWK-BGE-M-022",
+                        "color": [
+                            "Beige"
+                        ],
+                        "stock": 10
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 2049,
+                "color": [
+                    {
+                        "sku": "SWK-BRN-L-022",
+                        "color": [
+                            "Brown"
+                        ],
+                        "stock": 6
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Tailored Navy Single-Breasted Blazer",
+        "images": [
+            "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Formal"
+        ],
+        "description": "Modern tailored blazer crafted from smooth stretch suiting with structured shoulders, notched lapels, and sleek interior pockets for sharp dressing.",
+        "size": [
+            {
+                "size": "L",
+                "price": 3999,
+                "color": [
+                    {
+                        "sku": "BLZ-NVY-L-023",
+                        "color": [
+                            "Navy"
+                        ],
+                        "stock": 7
+                    }
+                ]
+            },
+            {
+                "size": "XL",
+                "price": 4199,
+                "color": [
+                    {
+                        "sku": "BLZ-GRY-XL-023",
+                        "color": [
+                            "Grey"
+                        ],
+                        "stock": 4
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Slim Fit Evening Formal Suit",
+        "images": [
+            "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Formal"
+        ],
+        "description": "Two-piece evening suit cut in a sharp slim silhouette with satin-trimmed lapels, breathable half lining, and refined drape for formal occasions.",
+        "size": [
+            {
+                "size": "M",
+                "price": 5499,
+                "color": [
+                    {
+                        "sku": "TUX-BLK-M-024",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 5
+                    }
+                ]
+            },
+            {
+                "size": "L",
+                "price": 5499,
+                "color": [
+                    {
+                        "sku": "TUX-BLK-L-024",
+                        "color": [
+                            "Black"
+                        ],
+                        "stock": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Utility Field Jacket Overshirt",
+        "images": [
+            "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80"
+        ],
+        "category": [
+            "Casuals",
+            "Shirts"
+        ],
+        "description": "Structured outer layer constructed from durable cotton twill with multiple utility pockets, adjustable cuffs, and comfortable room for layering.",
+        "size": [
+            {
+                "size": "S",
+                "price": 2499,
+                "color": [
+                    {
+                        "sku": "CJS-OLV-S-025",
+                        "color": [
+                            "Olive"
+                        ],
+                        "stock": 9
+                    }
+                ]
+            },
+            {
+                "size": "XXL",
+                "price": 2599,
+                "color": [
+                    {
+                        "sku": "CJS-NVY-XXL-025",
+                        "color": [
+                            "Navy"
+                        ],
+                        "stock": 12
+                    }
+                ]
+            }
+        ]
+    }
+]

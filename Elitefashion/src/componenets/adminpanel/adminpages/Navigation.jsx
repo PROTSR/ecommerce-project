@@ -29,7 +29,6 @@ const Navigation = ({ adminName: propAdminName }) => {
     const [fetchedName, setFetchedName] = useState('')
 
     useEffect(() => {
-        // If parent explicitly passes adminName, skip fetching
         if (propAdminName) return
 
         let isMounted = true

@@ -32,6 +32,7 @@ const Home = () => {
   const hasMoreRef = useRef(true)
   const requestIdRef = useRef(0)
   const hasInitialLoadedRef = useRef(false)
+  const catalogIdsRef = useRef(new Set())
 
   const [spotlightIndex, setSpotlightIndex] = useState(0)
 
@@ -91,6 +92,7 @@ const Home = () => {
         setIsLoadingCatalog(true)
         setCatalogProducts([])
         setTotalCount(null)
+        catalogIdsRef.current = new Set()
         pageRef.current = 1
         hasMoreRef.current = true
         setHasMore(true)
@@ -158,22 +160,29 @@ const Home = () => {
         }
 
         if (isReset) {
+          catalogIdsRef.current = new Set(items.map((p) => p._id).filter(Boolean))
           setCatalogProducts(items)
           if (!hasInitialLoadedRef.current) {
             setProductData(items)
             hasInitialLoadedRef.current = true
           }
+          pageRef.current = pageToFetch
+          hasMoreRef.current = nextHasMore
+          setHasMore(nextHasMore)
         } else {
-          setCatalogProducts((prev) => {
-            const seen = new Set(prev.map((p) => p._id).filter(Boolean))
-            const uniqueNew = items.filter((p) => !p._id || !seen.has(p._id))
-            return [...prev, ...uniqueNew]
-          })
-        }
+          const uniqueNew = items.filter((p) => !p._id || !catalogIdsRef.current.has(p._id))
+          uniqueNew.forEach((p) => p._id && catalogIdsRef.current.add(p._id))
 
-        pageRef.current = pageToFetch
-        hasMoreRef.current = nextHasMore
-        setHasMore(nextHasMore)
+          if (uniqueNew.length > 0) {
+            setCatalogProducts((prev) => [...prev, ...uniqueNew])
+          }
+
+          // Stop immediately if backend returned 0 new unique products (kills endless loops)
+          const shouldContinue = uniqueNew.length > 0 && nextHasMore
+          pageRef.current = pageToFetch
+          hasMoreRef.current = shouldContinue
+          setHasMore(shouldContinue)
+        }
       } catch (error) {
         if (requestId === requestIdRef.current) {
           console.log(error)
@@ -211,9 +220,10 @@ const Home = () => {
 
   // Infinite scroll trigger using react-intersection-observer
   const { ref: loadMoreRef } = useInView({
-    rootMargin: '250px',
+    rootMargin: '80px',
     threshold: 0,
-    skip: !hasMore || isLoadingCatalog || isFetchingMore || Boolean(fetchError),
+    // Do NOT include isFetchingMore here — prevents re-observe blink/infinite loops
+    skip: !hasMore || isLoadingCatalog || Boolean(fetchError),
     onChange: (inView) => {
       if (inView && !isFetchingRef.current && hasMoreRef.current) {
         fetchCatalogPage(pageRef.current + 1, false)
@@ -474,7 +484,7 @@ const Home = () => {
                           {activeSpotlight.name}
                         </p>
                         <p className="font-mono text-xs text-purple-300 mt-0.5">
-                          ${Number(activeSpotlight.size?.[0]?.price ?? 0).toFixed(2)}
+                          {Number(activeSpotlight.size?.[0]?.price ?? 0).toFixed(2)}
                         </p>
                       </div>
                       <span className="w-8 h-8 rounded-full bg-white text-zinc-950 flex items-center justify-center shrink-0 group-hover:bg-purple-600 group-hover:text-white transition-colors">
@@ -494,8 +504,8 @@ const Home = () => {
                         aria-label={`Show spotlight ${idx + 1}`}
                         onClick={() => setSpotlightIndex(idx)}
                         className={`h-1.5 rounded-full transition-all cursor-pointer ${idx === spotlightIndex
-                          ? 'w-5 bg-purple-400'
-                          : 'w-1.5 bg-white/30 hover:bg-white/60'
+                            ? 'w-5 bg-purple-400'
+                            : 'w-1.5 bg-white/30 hover:bg-white/60'
                           }`}
                       />
                     ))}
@@ -696,8 +706,8 @@ const Home = () => {
                   type="button"
                   onClick={() => setActiveCategory(tab)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${isActive
-                    ? 'bg-zinc-950 text-white shadow-sm'
-                    : 'bg-white border border-zinc-200 text-zinc-700 hover:border-purple-700 hover:text-purple-700'
+                      ? 'bg-zinc-950 text-white shadow-sm'
+                      : 'bg-white border border-zinc-200 text-zinc-700 hover:border-purple-700 hover:text-purple-700'
                     }`}
                 >
                   {tab}
@@ -857,10 +867,11 @@ const Home = () => {
               ))}
             </div>
 
-            {/* Infinite Scroll Sentinel / Status */}
+            {/* Fixed-height Infinite Scroll Sentinel / Status */}
             <div
               ref={loadMoreRef}
-              className="py-8 flex flex-col items-center justify-center gap-3"
+              style={{ overflowAnchor: 'none' }}
+              className="h-20 flex flex-col items-center justify-center gap-2"
             >
               {isFetchingMore && (
                 <div className="inline-flex items-center gap-2 text-sm text-zinc-500">

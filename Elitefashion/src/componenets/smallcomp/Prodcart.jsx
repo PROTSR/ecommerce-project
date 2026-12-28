@@ -113,7 +113,7 @@ const Prodcart = ({ product }) => {
           </h3>
           {price !== undefined && (
             <span className="text-sm font-semibold font-mono text-purple-700 tabular-nums">
-              ${Number(price).toFixed(2)}
+              {Number(price).toFixed(2)}
             </span>
           )}
         </div>
