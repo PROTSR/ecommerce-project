@@ -7,7 +7,6 @@ const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 const COLORS = ['Black', 'Blue', 'Maroo', 'Olive', 'Brown', 'Beige', 'Navy', 'Green', 'Grey', 'White'];
 
 const Form = (props) => {
-  // State for available categories (initialized with defaults)
   const [categoriesList, setCategoriesList] = useState(DEFAULT_CATEGORIES);
   const [newCategoryInput, setNewCategoryInput] = useState('');
 
@@ -153,7 +152,7 @@ const Form = (props) => {
       ...formData,
       images: formData.images.filter((url) => url.trim() !== '')
     };
-    
+
     await PostMethod(cleanedData);
 
     // Reset Form State
@@ -264,11 +263,10 @@ const Form = (props) => {
             {categoriesList.map((cat) => (
               <label
                 key={cat}
-                className={`inline-flex items-center space-x-2 text-sm border px-3 py-1.5 rounded-md cursor-pointer transition ${
-                  formData.category.includes(cat)
+                className={`inline-flex items-center space-x-2 text-sm border px-3 py-1.5 rounded-md cursor-pointer transition ${formData.category.includes(cat)
                     ? 'bg-blue-100 border-blue-400 text-blue-800'
                     : 'bg-gray-50 border-gray-300 hover:bg-gray-100'
-                }`}
+                  }`}
               >
                 <input
                   type="checkbox"
@@ -458,7 +456,7 @@ const Form = (props) => {
           >
             Save Product
           </button>
-          
+
           <button
             type="button"
             onClick={() => props.clicked(false)}

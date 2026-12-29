@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import Cart from '../smallcomp/Cart'
-import Saleban from '../smallcomp/Saleban'
 import Prodcart from '../smallcomp/Prodcart'
 import Footer from './Footer'
 import { ThemData } from '../../contex/Theme'
@@ -504,8 +503,8 @@ const Home = () => {
                         aria-label={`Show spotlight ${idx + 1}`}
                         onClick={() => setSpotlightIndex(idx)}
                         className={`h-1.5 rounded-full transition-all cursor-pointer ${idx === spotlightIndex
-                            ? 'w-5 bg-purple-400'
-                            : 'w-1.5 bg-white/30 hover:bg-white/60'
+                          ? 'w-5 bg-purple-400'
+                          : 'w-1.5 bg-white/30 hover:bg-white/60'
                           }`}
                       />
                     ))}
@@ -584,7 +583,7 @@ const Home = () => {
 
       {/* 3. Sales Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <Saleban />
+        {/* <Saleban /> */}
       </div>
 
       {/* 4. New Arrivals */}
@@ -706,8 +705,8 @@ const Home = () => {
                   type="button"
                   onClick={() => setActiveCategory(tab)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${isActive
-                      ? 'bg-zinc-950 text-white shadow-sm'
-                      : 'bg-white border border-zinc-200 text-zinc-700 hover:border-purple-700 hover:text-purple-700'
+                    ? 'bg-zinc-950 text-white shadow-sm'
+                    : 'bg-white border border-zinc-200 text-zinc-700 hover:border-purple-700 hover:text-purple-700'
                     }`}
                 >
                   {tab}

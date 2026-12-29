@@ -1,38 +1,55 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ThemData } from '../../contex/Theme';
-import { getAdmin } from '../../contex/Api';
+import React, { useContext, useEffect, useState } from 'react'
+import { Navigate, Outlet } from 'react-router-dom'
+import { ThemData } from '../../contex/Theme'
+import { getAdmin } from '../../contex/Api'
 
 const ProtectedAdminRoute = () => {
+  const { adminDetail, setAdminDetail } = useContext(ThemData)
+  const [isChecking, setIsChecking] = useState(true)
 
-  const { adminDetail, loading, setAdminDetail, setLoading } = useContext(ThemData)
   useEffect(() => {
-    async function checkAuth() {
+    let isMounted = true
+
+    const checkAuth = async () => {
       try {
-        const adminData = await getAdmin()
-        if (adminData.isAuthenticated) {
-          setAdminDetail(adminData.data)
+        const res = await getAdmin()
+        const payload = res?.data?.isAuthenticated !== undefined ? res.data : res
+
+        if (!isMounted) return
+
+        if (payload?.isAuthenticated && payload?.data) {
+          setAdminDetail(payload.data)
+        } else {
+          setAdminDetail(null)
         }
       } catch (error) {
-        setAdminDetail(null)
         console.log(error)
+        if (isMounted) setAdminDetail(null)
       } finally {
-        setLoading(false)
+        if (isMounted) setIsChecking(false)
       }
     }
+
     checkAuth()
-  }, [])
-  if (loading) {
-    return <div className="flex justify-center items-center h-screen">Loading...</div>;
+
+    return () => {
+      isMounted = false
+    }
+  }, [setAdminDetail])
+
+  if (isChecking) {
+    return (
+      <div className="flex justify-center items-center h-screen text-sm text-slate-500">
+        Loading...
+      </div>
+    )
   }
-  console.log(adminDetail)
+
   if (!adminDetail) {
-    return <Navigate to="/admin_login" replace />;
+    return <Navigate to="/admin_login" replace />
   }
-  return <Outlet />;
 
+  return <Outlet />
+}
 
-
-};
-
-export default ProtectedAdminRoute;
+export default ProtectedAdminRoute

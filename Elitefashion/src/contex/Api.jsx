@@ -237,7 +237,7 @@ export const stockAnalytics = async (search, sort, page, status) => {
 
 export const reStock = async (payload, id) => {
   try {
-    const res = Api.patch(`/api/products/restock/${id}`, payload)
+    const res = await Api.patch(`/api/products/restock/${id}`, payload)
     return res
   } catch (error) {
     throw error

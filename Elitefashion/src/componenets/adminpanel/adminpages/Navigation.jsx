@@ -11,9 +11,9 @@ import {
     X,
 } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
-import { Api } from '../../../contex/Api' // adjust path if Navigation.jsx is in a different folder
+import { Api, getAdmin } from '../../../contex/Api' // adjust path if Navigation.jsx is in a different folder
 
-const PROFILE_ENDPOINT = '/api/admin_auth/admin-profile'
+
 
 const NAV_ITEMS = [
     { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -35,7 +35,7 @@ const Navigation = ({ adminName: propAdminName }) => {
 
         const loadAdminName = async () => {
             try {
-                const response = await Api.get(PROFILE_ENDPOINT)
+                const response = await getAdmin()
                 const data = response.data?.data || response.data?.admin || response.data || {}
                 if (isMounted && data?.name) {
                     setFetchedName(data.name)

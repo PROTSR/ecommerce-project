@@ -86,7 +86,6 @@ const Productcrud = () => {
         if (selectedCategory) params.category = selectedCategory
         if (selectedStock) params.stock = selectedStock
 
-        // Replace with your exact route path for `adminProducts`
         const response = await Api.query('/api/products/admin-items', params)
         if (requestId !== requestIdRef.current) return
 

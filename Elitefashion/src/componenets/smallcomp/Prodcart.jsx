@@ -55,7 +55,6 @@ const Prodcart = ({ product }) => {
 
   const price = product?.size?.[0]?.price
 
-  // Handle category whether it's an array ["Shirts", "Casual"] or a single string "Shirts"
   const categoriesList = Array.isArray(product?.category)
     ? product.category
     : product?.category

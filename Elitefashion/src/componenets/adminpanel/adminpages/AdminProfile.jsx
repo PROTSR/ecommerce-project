@@ -14,14 +14,9 @@ import {
     User,
     X,
 } from 'lucide-react'
-import { Api } from '../../../contex/Api'
+import { Api, AdminresetPassword, getAdmin, AdminLogout, AdminsendOtp, AdminverifyOtp } from '../../../contex/Api'
 
-// Update these prefixes/paths to match your backend router & Api helper methods
 const PROFILE_ENDPOINT = '/api/admin_auth/admin-profile'
-const ADMIN_AUTH_BASE = '/api/admin_auth'
-const FORGOT_PASSWORD_ENDPOINT = `${ADMIN_AUTH_BASE}/forgot-password`
-const VERIFY_OTP_ENDPOINT = `${ADMIN_AUTH_BASE}/otpverify`
-const CHANGE_PASSWORD_ENDPOINT = `${ADMIN_AUTH_BASE}/change-password`
 
 const getInitials = (name = '') => {
     const parts = name.trim().split(/\s+/).filter(Boolean)
@@ -79,7 +74,7 @@ const AdminProfile = ({ onProfileUpdated }) => {
         setIsLoading(true)
         setLoadError(null)
         try {
-            const response = await Api.get(PROFILE_ENDPOINT)
+            const response = await getAdmin()
             const data = response.data?.data || response.data?.admin || response.data || {}
             const normalized = {
                 name: data.name || '',
@@ -179,7 +174,7 @@ const AdminProfile = ({ onProfileUpdated }) => {
 
         setIsPasswordBusy(true)
         try {
-            const response = await Api.post(FORGOT_PASSWORD_ENDPOINT, { email: trimmedEmail })
+            const response = await AdminsendOtp({ email: trimmedEmail })
             setOtp('')
             setPasswordStep('OTP')
             setPasswordMsg({
@@ -210,7 +205,7 @@ const AdminProfile = ({ onProfileUpdated }) => {
 
         setIsPasswordBusy(true)
         try {
-            const response = await Api.post(VERIFY_OTP_ENDPOINT, {
+            const response = await AdminverifyOtp({
                 email: otpEmail.trim(),
                 otp: trimmedOtp,
             })
@@ -246,7 +241,7 @@ const AdminProfile = ({ onProfileUpdated }) => {
 
         setIsPasswordBusy(true)
         try {
-            const response = await Api.post(CHANGE_PASSWORD_ENDPOINT, {
+            const response = await AdminresetPassword({
                 email: otpEmail.trim(),
                 otp: otp.trim(),
                 password: newPassword,

@@ -234,8 +234,8 @@ const Products = () => {
                     key={item.size || idx}
                     type="button"
                     className={`inline-flex items-center justify-center min-w-[44px] h-10 px-3.5 rounded-md border text-xs font-semibold transition-colors cursor-pointer ${selectedSizeIndex === idx
-                        ? 'border-purple-700 bg-purple-700 text-white'
-                        : 'border-zinc-200 bg-white text-zinc-950 hover:border-zinc-400 hover:bg-zinc-100'
+                      ? 'border-purple-700 bg-purple-700 text-white'
+                      : 'border-zinc-200 bg-white text-zinc-950 hover:border-zinc-400 hover:bg-zinc-100'
                       }`}
                     onClick={() => {
                       setSelectedSizeIndex(idx)
@@ -258,8 +258,8 @@ const Products = () => {
                     key={item.sku || idx}
                     type="button"
                     className={`inline-flex items-center justify-center min-w-[44px] h-10 px-3.5 rounded-md border text-xs font-semibold transition-colors cursor-pointer ${selectedColorIndex === idx
-                        ? 'border-purple-700 bg-purple-700 text-white'
-                        : 'border-zinc-200 bg-white text-zinc-950 hover:border-zinc-400 hover:bg-zinc-100'
+                      ? 'border-purple-700 bg-purple-700 text-white'
+                      : 'border-zinc-200 bg-white text-zinc-950 hover:border-zinc-400 hover:bg-zinc-100'
                       }`}
                     onClick={() => setSelectedColorIndex(idx)}
                   >

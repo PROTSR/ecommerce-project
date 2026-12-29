@@ -6,31 +6,20 @@ import Categories from './adminpages/Categories'
 import Stockes from './adminpages/Stockes'
 import Orders from './adminpages/Orders'
 import Customers from './adminpages/Customers'
-import { Routes,Route, Outlet } from 'react-router-dom'
+import { Routes, Route, Outlet } from 'react-router-dom'
 import Form from './adminpages/admcomponents/Form'
 import AdminSignup from './adminpages/AdminSignup'
 
 const Adminpanel = () => {
-    return (
-        <main className='h-screen bg-gray-200 grid grid-cols-12'>
-          <Navigation/>
+  return (
+    <main className='h-screen bg-gray-200 grid grid-cols-12'>
+      <Navigation />
 
-          <Outlet/>
-          
-          {/* <Routes>
-            <Route path='dashboard' element={<Dashboard/>} />
-            <Route path='productcrud' element={<Productcrud/>} />
-            <Route path='productcrud/addproduct' element={<Form/>} />
-            <Route path='categories' element={<Categories/>} />
-            <Route path='stocks' element={<Stockes/>} />
-            <Route path='orders' element={<Orders/>} />
-            <Route path='customers' element={<Customers/>} />
-            <Route path='signup' element={<AdminSignup/>} />
+      <Outlet />
 
-          </Routes> */}
-            
-        </main>
-    )
+
+    </main>
+  )
 }
 
 export default Adminpanel

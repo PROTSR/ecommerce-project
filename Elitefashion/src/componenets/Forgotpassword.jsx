@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
-// import { resetPassword, sendOtp, verifyOtp } from '../../contex/Api'
-import { resetPassword,sendOtp, verifyOtp } from '../contex/Api'
+import { resetPassword, sendOtp, verifyOtp } from '../contex/Api'
 import { useNavigate } from 'react-router-dom'
 
 const Forgot_Password = () => {
-  
+
   const navigate = useNavigate()
   const [formData, setFormData] = useState({
     email: '',
@@ -15,7 +14,7 @@ const Forgot_Password = () => {
   const [otpStatus, setOtpStatus] = useState(false)
   const [isVerified, setIsVerified] = useState(false)
   const [emailStatus, setEmailStatus] = useState(false)
-  const [confirmPassword,setConfirmPassword]=useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
 
   const handleChange = (e) => {
@@ -41,7 +40,7 @@ const Forgot_Password = () => {
         }
         setIsLoading("OTP Sent")
         setEmailStatus(true)
-       
+
       }
       if (!isVerified) {
         const response = await verifyOtp(formData)
@@ -50,16 +49,16 @@ const Forgot_Password = () => {
         }
 
         setIsVerified(true)
-       
+
       }
 
-      if(formData.password !== confirmPassword ){
+      if (formData.password !== confirmPassword) {
         return setError('Passwords do not match')
       }
       const response = await resetPassword(formData)
-       if (response.status !== 200) {
-          return setError(response.data?.message || 'failed to reset password')
-        }
+      if (response.status !== 200) {
+        return setError(response.data?.message || 'failed to reset password')
+      }
 
       alert("Password changed successfully")
 
@@ -75,7 +74,7 @@ const Forgot_Password = () => {
 
     } catch (e) {
       console.log(e)
-      setError(e.response?.data?.message || e.message ||'An error occurred')
+      setError(e.response?.data?.message || e.message || 'An error occurred')
     }
   }
 

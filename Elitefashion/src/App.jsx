@@ -1,14 +1,12 @@
 import { useContext, useEffect, useState } from 'react'
 import './App.css'
+import ProtectedUserRoute from './componenets/ProtectedUserRoute'
 import Nav from './componenets/Nav'
-import Herosec from './componenets/homePage/Herosec'
 import Home from './componenets/homePage/Home'
 import Category from './componenets/category/Category'
 import About from './componenets/about/About'
 import Contact from './componenets/contact/Contact'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import axios, { Axios } from 'axios'
-// import Dashboard from './componenets/adminpanel/Adminpanel'
 import Adminpanel from './componenets/adminpanel/Adminpanel'
 import LoginAdmin from './componenets/adminpanel/adminpages/LoginAdmin'
 import ProtectedAdminRoute from './componenets/adminpanel/ProtectedAdminRoute'
@@ -34,6 +32,7 @@ import Products from './componenets/smallcomp/Products'
 
 
 
+
 function App() {
   const location = useLocation()
 
@@ -53,8 +52,10 @@ function App() {
         <Route path='/contact' element={<Contact />} />
         <Route path='/cart' element={<Cart />} />
         <Route path='/product/:id' element={<Products />} />
-        <Route path='/payment' element={<PaymentCheckout />} />
-        <Route path='/profile' element={<Profile />} />
+        <Route element={<ProtectedUserRoute />}>
+          <Route path='/payment' element={<PaymentCheckout />} />
+          <Route path='/profile' element={<Profile />} />
+        </Route>
         <Route path='/admin_login' element={<LoginAdmin />} />
         <Route path='/admin_forgot_password' element={<ForgotPassword />} />
         <Route path='/forgot-password' element={<Forgot_Password />} />

@@ -331,13 +331,13 @@ const adminProducts = async (req, res) => {
         }
 
         if (typeof stock === 'string' && stock.trim()) {
-            const s = escapeRegex(stock.trim()).toLowerCase()
+            const s = stock.trim().toLowerCase()
 
             if (s === 'out-of-stock' || s === 'out of stocks') {
                 preMatch._totalStock = { $lte: 0 }
             } else if (s === 'low-stock' || s === 'low stock') {
-                preMatch._totalStock = { $lte: LOW_STOCK_THRESHOLD }
-            } else {
+                preMatch._totalStock = { $gt: 0, $lte: LOW_STOCK_THRESHOLD }
+            } else if (s === 'in-stock' || s === 'in stock') {
                 preMatch._totalStock = { $gt: LOW_STOCK_THRESHOLD }
             }
         }
@@ -369,6 +369,7 @@ const adminProducts = async (req, res) => {
         pipeline.push({
             $facet: {
                 data: [
+                    { $sort: { _id: -1 } },
                     { $skip: skip },
                     { $limit: safeLimit },
                     { $project: { _totalStock: 0 } },
@@ -382,7 +383,7 @@ const adminProducts = async (req, res) => {
         const [items] = await Product.aggregate(pipeline)
 
         const data = items?.data || []
-        const total = items?.total || 0
+        const total = items?.meta?.[0]?.total || 0
         const totalPages = Math.ceil(total / safeLimit)
 
 
